@@ -7,9 +7,9 @@ Keeps each user's relationship type settings in their user meta, for vue-content
 Install after vue-user-meta and vue-content-record-relationship:
 
 ```ts
-app.use(createUserMeta());
-app.use(createContentRecordRelationship());
-app.use(createContentRecordRelationshipUserMeta());
+app.use(createUserMetaPlugin());
+app.use(createContentRecordRelationshipPlugin());
+app.use(createContentRecordRelationshipUserMetaPlugin());
 ```
 
 It sets both settings' data models to vue-user-meta's `UserMetaDataModel` at those keys (`CONTENT_RELATIONSHIP_TYPE_SETTINGS_META_KEY`, `DEFAULT_RELATIONSHIP_TYPES_META_KEY`), so the Related Content box reads them and both settings boxes show on the content settings page. The user meta API checks what's saved (only the user's own relationship types).

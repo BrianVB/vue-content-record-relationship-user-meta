@@ -1,9 +1,9 @@
-import { getContentRecordRelationship } from '@au/vue-content-record-relationship';
+import { getContentRecordRelationshipContext } from '@au/vue-content-record-relationship';
 import type {
     ContentRelationshipTypeSetting,
     DefaultRelationshipTypeIds,
 } from '@au/vue-content-record-relationship';
-import { getUserMeta } from '@au/vue-user-meta';
+import { getUserMetaContext } from '@au/vue-user-meta';
 import type { App, Plugin } from 'vue';
 
 /**
@@ -23,13 +23,13 @@ export const DEFAULT_RELATIONSHIP_TYPES_META_KEY = 'content/defaultRelationshipI
  * kept in their user meta. Install it after vue-user-meta and vue-content-record-relationship.
  * @returns The plugin
  */
-export function createContentRecordRelationshipUserMeta(): Plugin {
+export function createContentRecordRelationshipUserMetaPlugin(): Plugin {
     return {
         install(app: App) {
-            const userMeta = getUserMeta(app);
-            const context = getContentRecordRelationship(app);
+            const userMetaContext = getUserMetaContext(app);
+            const context = getContentRecordRelationshipContext(app);
             context.setContentRelationshipTypeSettingsDataModel(() =>
-                userMeta.createUserMetaDataModel<ContentRelationshipTypeSetting[]>(
+                userMetaContext.createUserMetaDataModel<ContentRelationshipTypeSetting[]>(
                     CONTENT_RELATIONSHIP_TYPE_SETTINGS_META_KEY,
                     {
                         label: 'Relationship Types',
@@ -38,7 +38,7 @@ export function createContentRecordRelationshipUserMeta(): Plugin {
                 )
             );
             context.setDefaultRelationshipTypesDataModel(() =>
-                userMeta.createUserMetaDataModel<DefaultRelationshipTypeIds>(
+                userMetaContext.createUserMetaDataModel<DefaultRelationshipTypeIds>(
                     DEFAULT_RELATIONSHIP_TYPES_META_KEY,
                     {
                         label: 'Default Relationship Types',

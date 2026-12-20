@@ -1,16 +1,16 @@
 // @vitest-environment happy-dom
-import { createApi } from '@au/vue-api';
-import { createBlockRegistry } from '@au/vue-block';
+import { createApiPlugin } from '@au/vue-api';
+import { createBlockRegistryPlugin } from '@au/vue-block';
 import {
-    createContentRecordRelationship,
-    getContentRecordRelationship,
+    createContentRecordRelationshipPlugin,
+    getContentRecordRelationshipContext,
 } from '@au/vue-content-record-relationship';
-import { createUserMeta, UserMetaDataModel } from '@au/vue-user-meta';
+import { createUserMetaPlugin, UserMetaDataModel } from '@au/vue-user-meta';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from 'vue';
-import { createContentRecordRelationshipUserMeta } from '../src/plugin';
+import { createContentRecordRelationshipUserMetaPlugin } from '../src/plugin';
 
-describe('createContentRecordRelationshipUserMeta', () => {
+describe('createContentRecordRelationshipUserMetaPlugin', () => {
     it("keeps both relationship type settings in the user's meta, at their keys", async () => {
         const view = vi.fn(async (key: string) => ({
             key,
@@ -19,14 +19,15 @@ describe('createContentRecordRelationshipUserMeta', () => {
         }));
         const resourceFactory = vi.fn((_resource: { baseUrl: string; name: string }) => ({ view }));
         const app = createApp({});
-        app.use(createApi({ client: {} as never, resourceFactory: resourceFactory as never }))
-            .use(createUserMeta())
-            .use(createBlockRegistry())
-            .use(createContentRecordRelationship())
-            .use(createContentRecordRelationshipUserMeta());
-        const context = getContentRecordRelationship(app);
+        app.use(createApiPlugin({ client: {} as never, resourceFactory: resourceFactory as never }))
+            .use(createUserMetaPlugin())
+            .use(createBlockRegistryPlugin())
+            .use(createContentRecordRelationshipPlugin())
+            .use(createContentRecordRelationshipUserMetaPlugin());
+        const contentRecordRelationshipContext = getContentRecordRelationshipContext(app);
 
-        const settings = context.createContentRelationshipTypeSettingsDataModel()!;
+        const settings =
+            contentRecordRelationshipContext.createContentRelationshipTypeSettingsDataModel()!;
         expect(settings).toBeInstanceOf(UserMetaDataModel);
         expect(resourceFactory).toHaveBeenCalledWith(
             expect.objectContaining({ baseUrl: '/user-meta/api/v1', name: 'user-metas' })
@@ -36,7 +37,8 @@ describe('createContentRecordRelationshipUserMeta', () => {
         await settings.load(settings.primaryKeyValue!);
         expect(settings.attributes.value).toEqual([{ relationshipTypeId: 5 }]);
 
-        const defaults = context.createDefaultRelationshipTypesDataModel()!;
+        const defaults =
+            contentRecordRelationshipContext.createDefaultRelationshipTypesDataModel()!;
         expect(defaults).toBeInstanceOf(UserMetaDataModel);
         expect(defaults.primaryKeyValue).toBe('content/defaultRelationshipIdForContentType');
         await defaults.load(defaults.primaryKeyValue!);
