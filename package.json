@@ -16,12 +16,12 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@au/vue-content-record-relationship": "file:../vue-content-record-relationship",
-        "@au/vue-user-meta": "file:../vue-user-meta"
+        "@au/vue-content-record-relationship": "workspace:*",
+        "@au/vue-user-meta": "workspace:*"
     },
     "devDependencies": {
-        "@au/vue-api": "file:../vue-api",
-        "@au/vue-block": "file:../vue-block",
+        "@au/vue-api": "workspace:*",
+        "@au/vue-block": "workspace:*",
         "@primeuix/themes": "^2.0.3",
         "@tanstack/vue-query": "^5.108.6",
         "@vitejs/plugin-vue": "^6.1.1",
