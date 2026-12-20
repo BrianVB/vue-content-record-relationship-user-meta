@@ -26,23 +26,35 @@ describe('createContentRecordRelationshipUserMetaPlugin', () => {
             .use(createContentRecordRelationshipUserMetaPlugin());
         const contentRecordRelationshipContext = getContentRecordRelationshipContext(app);
 
-        const settings =
+        const contentRelationshipTypeSettingsDataModel =
             contentRecordRelationshipContext.createContentRelationshipTypeSettingsDataModel()!;
-        expect(settings).toBeInstanceOf(UserMetaDataModel);
+        expect(contentRelationshipTypeSettingsDataModel).toBeInstanceOf(UserMetaDataModel);
         expect(resourceFactory).toHaveBeenCalledWith(
             expect.objectContaining({ baseUrl: '/user-meta/api/v1', name: 'user-metas' })
         );
-        expect(settings.primaryKeyValue).toBe('content/relationshipTypes');
-        expect(settings.getAttributeLabel('value')).toBe('Relationship Types');
-        await settings.load(settings.primaryKeyValue!);
-        expect(settings.attributes.value).toEqual([{ relationshipTypeId: 5 }]);
+        expect(contentRelationshipTypeSettingsDataModel.primaryKeyValue).toBe(
+            'content/relationshipTypes'
+        );
+        expect(contentRelationshipTypeSettingsDataModel.getAttributeLabel('value')).toBe(
+            'Relationship Types'
+        );
+        await contentRelationshipTypeSettingsDataModel.load(
+            contentRelationshipTypeSettingsDataModel.primaryKeyValue!
+        );
+        expect(contentRelationshipTypeSettingsDataModel.attributes.value).toEqual([
+            { relationshipTypeId: 5 },
+        ]);
 
-        const defaults =
+        const defaultRelationshipTypesDataModel =
             contentRecordRelationshipContext.createDefaultRelationshipTypesDataModel()!;
-        expect(defaults).toBeInstanceOf(UserMetaDataModel);
-        expect(defaults.primaryKeyValue).toBe('content/defaultRelationshipIdForContentType');
-        await defaults.load(defaults.primaryKeyValue!);
+        expect(defaultRelationshipTypesDataModel).toBeInstanceOf(UserMetaDataModel);
+        expect(defaultRelationshipTypesDataModel.primaryKeyValue).toBe(
+            'content/defaultRelationshipIdForContentType'
+        );
+        await defaultRelationshipTypesDataModel.load(
+            defaultRelationshipTypesDataModel.primaryKeyValue!
+        );
         expect(view).toHaveBeenLastCalledWith('content/defaultRelationshipIdForContentType');
-        expect(defaults.attributes.value).toEqual({ journal: 5 });
+        expect(defaultRelationshipTypesDataModel.attributes.value).toEqual({ journal: 5 });
     });
 });
