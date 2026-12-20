@@ -27,8 +27,8 @@ export function createContentRecordRelationshipUserMetaPlugin(): Plugin {
     return {
         install(app: App) {
             const userMetaContext = getUserMetaContext(app);
-            const context = getContentRecordRelationshipContext(app);
-            context.setContentRelationshipTypeSettingsDataModel(() =>
+            const contentRecordRelationshipContext = getContentRecordRelationshipContext(app);
+            contentRecordRelationshipContext.setContentRelationshipTypeSettingsDataModel(() =>
                 userMetaContext.createUserMetaDataModel<ContentRelationshipTypeSetting[]>(
                     CONTENT_RELATIONSHIP_TYPE_SETTINGS_META_KEY,
                     {
@@ -37,7 +37,7 @@ export function createContentRecordRelationshipUserMetaPlugin(): Plugin {
                     }
                 )
             );
-            context.setDefaultRelationshipTypesDataModel(() =>
+            contentRecordRelationshipContext.setDefaultRelationshipTypesDataModel(() =>
                 userMetaContext.createUserMetaDataModel<DefaultRelationshipTypeIds>(
                     DEFAULT_RELATIONSHIP_TYPES_META_KEY,
                     {
